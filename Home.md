@@ -4,6 +4,7 @@
 L'utilisation des commandes ping et dig montre que le pc direction ne reçoit pas de réponse (même le www.woodytoys.lab ne reçoit pas de réponse).
 
 ![image](https://github.com/user-attachments/assets/ddddbef0-1520-4f07-9158-4149be6c097f)
+![image](https://github.com/user-attachments/assets/a490a8b0-0fca-4f96-be09-6e5169b58df1)
 
 ### Collecte de symptômes:
 La commande dig sur le pc direction montre que il y a un problème sur le serveur SOA au niveau de allow-recursion qui n'est pas disponible.En faisant une capture Wireshark, la demande du pc direction a été refusé par le résolveur mais il a bien reçu une demande du client.
