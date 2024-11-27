@@ -6,7 +6,7 @@ L'utilisation des commandes ping et dig montre que le pc direction ne reçoit pa
 ![image](https://github.com/user-attachments/assets/ddddbef0-1520-4f07-9158-4149be6c097f)
 
 ### Collecte de symptômes:
-La commande dig sur le pc direction montre que il y a un problème sur le serveur SOA au niveau de allow-recursion qui n'est pas disponible.En faisant une capture Wireshark, la demande du pc direction a été refusé par le résolveur.
+La commande dig sur le pc direction montre que il y a un problème sur le serveur SOA au niveau de allow-recursion qui n'est pas disponible.En faisant une capture Wireshark, la demande du pc direction a été refusé par le résolveur mais il a bien reçu une demande du client.
 
 ![image](https://github.com/user-attachments/assets/016ed769-13c8-48ec-8580-4b4dc4577bc3)
 ![image](https://github.com/user-attachments/assets/d4e7a106-9bc2-4823-ba48-db66f80cee18)
