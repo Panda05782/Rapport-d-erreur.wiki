@@ -43,19 +43,25 @@ La commande nano named.conf dans la console de la machine SOA pourra modifier la
 
 ## Situation 3
 ### Identification de l'erreur:
-La commande dig montre que le client reçoit pas de bonne réponse de la part du resolver et ne reçoit pas de réponse de la part du SOA.
+Le client peut être en contact avec le réseau externe mais ne peut pas ping un réseau interne
 
-![image](https://github.com/user-attachments/assets/a901b73d-18ce-4935-b23f-cfde7f0cf2eb)
-![image](https://github.com/user-attachments/assets/573a4b72-3d8a-421c-8d94-f25a2359e52c)
+![image](https://github.com/user-attachments/assets/29c2d778-9554-44b9-b44d-241fc67ddd5d)
 
 ### Collecte de symptômes:
-En appliquant la commande cat named.conf dans la machine resolver, la configuration n'est pas complète.
+En appliquant la commande dig @192.168.0.3 www.woodytoys.lab sur le pc direction et la machine resolver, le résultat obtenu est correct avec l'IP 192.168.0.4
+![image](https://github.com/user-attachments/assets/598004e9-fc60-4f0a-b09e-31d69ee9f314)
+![image](https://github.com/user-attachments/assets/99bcc441-31b7-4b0f-8776-e6e0f3c26512)
 
-![image](https://github.com/user-attachments/assets/8454606f-4d98-458a-8dfc-dd9f05ee36f1)
+Par contre si j'utilise la commande dig @192.168.0.2 www.woodytoys.lab je ne reçoit pas de réponse.
+
+![image](https://github.com/user-attachments/assets/e255b1c1-9b6c-4bcb-b09a-3b34cf9ee223)
+![image](https://github.com/user-attachments/assets/11fba135-f272-4055-b477-4ef55eb5afae)
+
 
 ### Description du problème:
-Dans le fichier named.conf de la machine resolver. deux zones ne sont pas configurés dont la zone "woodytoys.lab" et la zone "0.168.192.in-addr.arpa".
+En appliquant la commande cat named.conf dans la machine resolver, la configuration n'est pas complète. Dans le fichier named.conf de la machine resolver deux zones ne sont pas configurés dont la zone "woodytoys.lab" et la zone "0.168.192.in-addr.arpa".
 
+![image](https://github.com/user-attachments/assets/8454606f-4d98-458a-8dfc-dd9f05ee36f1)
 ![image](https://github.com/user-attachments/assets/7907bf83-9897-4940-b553-6eb670dd17f4)
 
 ### Proposition de solution:
