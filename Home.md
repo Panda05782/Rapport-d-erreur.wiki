@@ -43,10 +43,24 @@ La commande nano named.conf dans la console de la machine SOA pourra modifier la
 
 ## Situation 3
 ### Identification de l'erreur:
+La commande dig montre que le client reçoit pas de bonne réponse de la part du resolver et ne reçoit pas de réponse de la part du SOA.
+
+![image](https://github.com/user-attachments/assets/a901b73d-18ce-4935-b23f-cfde7f0cf2eb)
+![image](https://github.com/user-attachments/assets/573a4b72-3d8a-421c-8d94-f25a2359e52c)
 
 ### Collecte de symptômes:
+En appliquant la commande cat named.conf dans la machine resolver, la configuration n'est pas complète.
+
+![image](https://github.com/user-attachments/assets/8454606f-4d98-458a-8dfc-dd9f05ee36f1)
 
 ### Description du problème:
+Dans le fichier named.conf de la machine resolver. deux zones ne sont pas configurés dont la zone "woodytoys.lab" et la zone "0.168.192.in-addr.arpa".
+
+![image](https://github.com/user-attachments/assets/7907bf83-9897-4940-b553-6eb670dd17f4)
 
 ### Proposition de solution:
+Déclarer les deux zones manquants dans la machine resolver pour que le resovler fasse un lien avec la machine SOA. Et redémarrer les machines du côté client pour assurer qu'elles vont bien fonctionner
+
+## Problème général:
+Dans tous les situations le forward only manque dans la configuration des zones dans le fichier named.conf de la machine resolver.
 
