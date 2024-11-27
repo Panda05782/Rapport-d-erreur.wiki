@@ -1,7 +1,7 @@
 # Rapport d'erreur
 ## Situation 1
 ### Identification de l'erreur:
-L'utilisation des commandes ping et dig montre que le pc direction ne reçoit pas de réponse.
+L'utilisation des commandes ping et dig montre que le pc direction ne reçoit pas de réponse (même le www.woodytoys.lab ne reçoit pas de réponse).
 
 ![image](https://github.com/user-attachments/assets/ddddbef0-1520-4f07-9158-4149be6c097f)
 
