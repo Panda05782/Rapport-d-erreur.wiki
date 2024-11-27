@@ -21,6 +21,9 @@ En inspectant avec la commande nano named.conf. Dans le fichier named.conf de la
 ### Proposition de solution:
 Pour résoudre ce problème, il faudra utiliser la commande nano named.conf et changer l'ip de allow-recursion 192.168.1.0/24 en 192.168.0.0/24 et faire un backup de ce fichier. Ensuite faire un redémarrage du machine resolver puis re ouvrir à l'aide de la commande named ou named -g. 
 
+![Capture d'écran 2024-11-27 212254](https://github.com/user-attachments/assets/b8c93d6b-6360-49d5-b926-a83b223f108d)
+![Capture d'écran 2024-11-27 212254](https://github.com/user-attachments/assets/20d1229d-3901-4657-b4ff-81a0f1bd5602)
+
 
 ## Situation 2
 ### Identification de l'erreur:
@@ -39,7 +42,9 @@ Dans le fichier named.conf du serveur SOA, on remarque que la directive listen-o
 ![image](https://github.com/user-attachments/assets/945997f0-d611-4624-90c0-80c0ccafd820)
 
 ### Proposition de solution:
-La commande nano named.conf dans la console de la machine SOA pourra modifier la configuration du listen-on pour ajouter une adresse publique. Ensuite il faudra backup le fichier et redémarrer la machine pour qu'elle fonctionne correctement.
+La commande nano named.conf dans la console de la machine SOA pourra modifier la configuration du listen{127.0.0.1;}; en listen-on{any;}; pour ajouter une adresse publique. Ensuite il faudra backup le fichier et redémarrer la machine pour qu'elle fonctionne correctement.
+
+![Capture d'écran 2024-11-27 213022](https://github.com/user-attachments/assets/d1778428-d6d2-4ea3-9d99-f7eded23745d)
 
 
 ## Situation 3
@@ -68,6 +73,7 @@ En appliquant la commande cat named.conf dans la machine resolver, la configurat
 ### Proposition de solution:
 Déclarer les deux zones manquants dans la machine resolver pour que le resovler fasse un lien avec la machine SOA. Et redémarrer les machines du côté client pour assurer qu'elles vont bien fonctionner
 
+![Capture d'écran 2024-11-27 214334](https://github.com/user-attachments/assets/23b399c6-5297-4d00-805d-083ed15c1c88)
+
 ## Problème général:
 Dans tous les situations le forward only manque dans la configuration des zones dans le fichier named.conf de la machine resolver.
-
