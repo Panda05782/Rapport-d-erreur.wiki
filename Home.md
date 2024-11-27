@@ -1,4 +1,5 @@
 # Rapport d'erreur
+# Wu Jiale 27/11/2024 1TL2 et 2TM1
 ## Situation 1
 ### Identification de l'erreur:
 L'utilisation des commandes ping et dig montre que le pc direction ne reçoit pas de réponse (même le www.woodytoys.lab ne reçoit pas de réponse).
