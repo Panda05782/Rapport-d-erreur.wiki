@@ -78,3 +78,5 @@ Déclarer les deux zones manquants dans la machine resolver pour que le resovler
 
 ## Problème général:
 Dans tous les situations le forward only manque dans la configuration des zones dans le fichier named.conf de la machine resolver.
+
+![image](https://github.com/user-attachments/assets/a8763307-5a3b-4bd7-abbd-7da7e0c1ebc9)
