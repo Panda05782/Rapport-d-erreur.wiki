@@ -72,7 +72,7 @@ En appliquant la commande cat named.conf dans la machine resolver, la configurat
 ![image](https://github.com/user-attachments/assets/7907bf83-9897-4940-b553-6eb670dd17f4)
 
 ### Proposition de solution:
-Déclarer les deux zones manquants dans la machine resolver pour que le resovler fasse un lien avec la machine SOA. Et redémarrer les machines du côté client pour assurer qu'elles vont bien fonctionner
+Créer les deux zones manquants dans la machine resolver pour que le resovler fasse un lien avec la machine SOA. Et redémarrer les machines du côté client pour assurer qu'elles vont bien fonctionner
 
 ![Capture d'écran 2024-11-27 214334](https://github.com/user-attachments/assets/23b399c6-5297-4d00-805d-083ed15c1c88)
 
