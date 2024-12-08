@@ -17,7 +17,7 @@ Faire un redémarrage ou un reload des services sont demandées après les chang
 
 ## Situation 2
 ### Identification de l'erreur:
-
+L'utilisation de la commande links http://www.woodytoys.lab montre que la demande du client sur l'URL n'a pas été trouver. A l'aide d'une capture Wireshark, le résultat montre que le client ne peut pas être en contact avec la machine.
 
 ### Collecte de symptômes:
 
