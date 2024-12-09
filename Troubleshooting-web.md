@@ -2,7 +2,8 @@
 # Wu Jiale 07/12/2024 1TL2 et 2TM1
 ## Situation 1
 ### Identification de l'erreur:
-Lorsque le client utilise la commande dig pour être en contact avec blog.woodytoys.lab et www.woodytoys.lab, le client reçoit bien une ou plusieurs réponses des machines.
+Lorsque le client utilise la commande `dig `
+pour être en contact avec blog.woodytoys.lab et www.woodytoys.lab, le client reçoit bien une ou plusieurs réponses des machines.
 
 ![image](https://github.com/user-attachments/assets/0e1a6d18-339d-4650-9cf1-95c8d0be4452)
 ![image](https://github.com/user-attachments/assets/b4fe535f-6f73-406e-a13f-20ca20a19a05)
