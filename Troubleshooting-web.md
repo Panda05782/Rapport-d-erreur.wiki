@@ -19,7 +19,7 @@ L'utilisation du wireshark montre que il n'y a pas eu de problème de connexion 
 ![image](https://github.com/user-attachments/assets/6da2d508-c65d-46eb-b9b8-81e869938ca8)
 ![image](https://github.com/user-attachments/assets/3bfe4a60-74a4-4f01-8898-428a1d66361e)
 
-La commande ps -A montre que les serveurs sont bien activés et la commande netstat montre les ports sont 80 et 8000. La commande http://blog.woodytoys.lab:8000 en précisant le port prouve que le client peut accéder sur le site blog et que le site blog existe bien.
+La commande ps -A montre que les serveurs sont bien activés et la commande netstat montre les ports sont 80 et 8000. La commande http://blog.woodytoys.lab:8000 `en précisant` le port prouve que le client peut accéder sur le site blog et que le site blog existe bien.
 
 ![image](https://github.com/user-attachments/assets/ad635054-836f-4a51-bfe2-ba6ecd7de6d6)
 ![image](https://github.com/user-attachments/assets/c5f84242-50b2-414c-b427-28ffd95e7023)
