@@ -40,9 +40,18 @@ Faire un redémarrage ou un reload des services sont demandées après les chang
 
 ## Situation 2
 ### Identification de l'erreur:
-L'utilisation de la commande links http://www.woodytoys.lab montre que la demande du client sur l'URL n'a pas été trouver. A l'aide d'une capture Wireshark, le résultat montre que le client ne peut pas être en contact avec la machine.
+* L'utilisation de la commande `links http://www.woodytoys.lab` montre que la demande du client sur l'URL n'a pas été trouver et reçoit en retour une erreur404. A l'aide d'une capture Wireshark, la demande à bien été reçu par la machine mais ne trouve pas 
+![image](https://github.com/user-attachments/assets/d0463a9c-7ff6-4028-aaf6-e59472147d57)
+
+* A l'aide d'une capture Wireshark, la demande à bien été reçu par la machine mais ne trouve pas
+
+![image](https://github.com/user-attachments/assets/98d984c7-6545-478d-9ba4-c5c2d2eadf6d)
 
 ### Collecte de symptômes:
+La commande `dig @192.168.0.2 www.woodytoys.lab` et `dig @192.168.0.2 blog.woodytoys.lab` montre que le problème ne survient pas des machines RESOLVER et SOA
+![image](https://github.com/user-attachments/assets/31c48f70-d556-41aa-b286-631ee2c36016)
+Les commandes `netstat -nltpu` et `apache2ctl -S` montrent que l'utilisation du port et la configuration n'a rien de inhabituel.
+![image](https://github.com/user-attachments/assets/0de6274f-c8fb-4e9e-862e-9a8332f0aaf8)
 
 
 ### Description du problème:
