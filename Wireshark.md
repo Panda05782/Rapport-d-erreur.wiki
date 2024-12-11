@@ -8,9 +8,32 @@
 
 ## Protocole Web
 * La commande `links http://www.woodytoys.lab` et la commande `links http://blog.woodytoys.lab` utilisées dans le pc Direction qui a permit a Wireshark de capturer les demandes, les réponses et les échange entre le pc et la machine qui permet d'avoir plus d'information sur le http.
-![image](https://github.com/user-attachments/assets/8a1d0477-a920-49d4-a2a9-6a8422c4c895)
 
-* 
+![image](https://github.com/user-attachments/assets/8a1d0477-a920-49d4-a2a9-6a8422c4c895)
+![image](https://github.com/user-attachments/assets/ea7fa2da-9092-4491-9557-b51cd510eb6c
+
+* Sur base de ces photos, le client(192.168.0.11) qui communique avec la machine(192.168.0.4).En cliquant sur les trames 17, 54 et 66 montrent que les requêtes HTTP qui contient la méthode avec le type de requête GET, l'URI demandé par le client, et la version du HTTP (1.1). Et un peu plus en bas, les paramètre optionnel est montré (ici, on est dans une version 1.1, le Host sera donc obligatoire) qui contient le FQDN du serveur.
+
+![image](https://github.com/user-attachments/assets/659d26c3-360d-4848-9324-4d2b9399e449)
+![image](https://github.com/user-attachments/assets/a1ef6a16-65b4-49b1-9e55-1413a0472761)
+
+* Les trames 56 et 68 montrent que la machine a bien pris en compte des demandes(200 OK) et renvoie un réponse(Content-type text/html) avec sa taille de data(Content-length 41 bytes) au client.
+
+![image](https://github.com/user-attachments/assets/8a1d0477-a920-49d4-a2a9-6a8422c4c895)
+![image](https://github.com/user-attachments/assets/de7d470b-3c64-42df-a943-1d4964369cf7)
+
+* En enquêtant les trames 54 et 56, des informations sur la connexion son aussi montrer. Remarquons que l'http utilise la couche de transport TCP, ce qui est normal(vu dans la théorie de TCP, la partie USAGE montre bien que l'HTTP utilise le TCP pour les échanges en WEB). Remarquons que dans la ligne Conversion completeness montre que la conversion a bien été ouvert par SYN, SYN+ACK, ACK et refermé par FIN, ACK FIN, ACK. Le RST est absent qui montre que la conversion n'a pas été fermé brutalement.
+
+![image](https://github.com/user-attachments/assets/d697b2cb-2e45-48db-a528-d7afb4da727e)
+![image](https://github.com/user-attachments/assets/3efe9136-fde0-4f6c-b0f2-d40037d1a63d)
+
+* Les trames 66 et 68 montrent avec plus de précision une connexion TCP car le filtre utilisé ne se limite pas qu'au message HTTP mais aussi aux échange TCP. A chaque trame, les échanges ont la séquence envoyée et le Acknowledgment. 
+> *  La conversion contient toujours "Three Way Handshake" dont la conversion ouvert par SYN, SYN+ACK, ACK (les trois premières ligne)et refermé par FIN, ACK FIN, ACK(les trois dernières lignes).
+> *  Les lignes 4 à 7 montrent (contenant des donnés applicatives) dont la ligne 4 qui correspond à la requête Get envoyée par le client, la ligne 5 montre que le serveur accuse réception du segment TCP de la requête, la ligne 6 contient des message applicatives de la réponse HTTP et la ligne 7 donne les informations sur l'accusé de réception TCP et la validation de la réception de la réponse HTTP.
+> * Il n'y a pas de RST, montrant que la conversion n'a pas été fermé brutalement.
+
+![image](https://github.com/user-attachments/assets/dd514b7b-ca2f-4d35-bd79-77d6acf7b777)
+
 ***
 
 ## Protocole Mail
