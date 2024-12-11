@@ -10,9 +10,17 @@
 * La commande `links http://www.woodytoys.lab` et la commande `links http://blog.woodytoys.lab` utilisées dans le pc Direction qui a permit a Wireshark de capturer les demandes, les réponses et les échange entre le pc et la machine qui permet d'avoir plus d'information sur le http.
 
 ![image](https://github.com/user-attachments/assets/8a1d0477-a920-49d4-a2a9-6a8422c4c895)
-![image](https://github.com/user-attachments/assets/ea7fa2da-9092-4491-9557-b51cd510eb6c
+![image](https://github.com/user-attachments/assets/ea7fa2da-9092-4491-9557-b51cd510eb6c)
 
-* Sur base de ces photos, le client(192.168.0.11) qui communique avec la machine(192.168.0.4).En cliquant sur les trames 17, 54 et 66 montrent que les requêtes HTTP qui contient la méthode avec le type de requête GET, l'URI demandé par le client, et la version du HTTP (1.1). Et un peu plus en bas, les paramètre optionnel est montré (ici, on est dans une version 1.1, le Host sera donc obligatoire) qui contient le FQDN du serveur.
+* Sur base de ces photos, le client(192.168.0.11) qui communique avec la machine(192.168.0.4). Pour la trame 54 et 56, le client utilise le port 42788 et le port 80 pour la machine. Et Pour les trames 66 et 68, le client utilise le port 35288 et le port 80 pour la machine.
+> * Remarquons que la machine utilise toujours le port 80 car en théorie l'HTTP utilise par défaut le port réservé (80) (sauf si il utilise la version sécurisée par encapsulation TLS qui utilise le port TCP 443) et le client un port éphémères.
+
+![image](https://github.com/user-attachments/assets/a5f7d4f6-e14d-47e3-af00-8a9b25f61637)
+![image](https://github.com/user-attachments/assets/b224721f-1181-4e60-bbb1-0cd919e83f7f)
+![image](https://github.com/user-attachments/assets/5bfd0811-0ea8-4c20-a245-59e48b52fa0e)
+
+
+* En cliquant sur les trames 17, 54 et 66 montrent que les requêtes HTTP qui contient la méthode avec le type de requête GET, l'URI demandé par le client, et la version du HTTP (1.1). Et un peu plus en bas, les paramètre optionnel est montré (ici, on est dans une version 1.1, le Host sera donc obligatoire) qui contient le FQDN du serveur.
 
 ![image](https://github.com/user-attachments/assets/659d26c3-360d-4848-9324-4d2b9399e449)
 ![image](https://github.com/user-attachments/assets/a1ef6a16-65b4-49b1-9e55-1413a0472761)
