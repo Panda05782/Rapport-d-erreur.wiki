@@ -4,6 +4,7 @@
 1. GNS3
 2. WireShark sur la ligne de pc Direction
 3. La théorie du syllabus
+4. Chat GPT(pour avoir des informations précises)
 ***
 
 ## Protocole Web
@@ -37,7 +38,7 @@
 
 * Les trames 66 et 68 montrent avec plus de précision une connexion TCP car le filtre utilisé ne se limite pas qu'au message HTTP mais aussi aux échange TCP. A chaque trame, les échanges ont la séquence envoyée et le Acknowledgment. 
 > *  La conversion contient toujours "Three Way Handshake" dont la conversion ouvert par SYN, SYN+ACK, ACK (les trois premières ligne)et refermé par FIN, ACK FIN, ACK(les trois dernières lignes).
-> *  Les lignes 4 à 7 montrent (contenant des donnés applicatives) dont la ligne 4 qui correspond à la requête Get envoyée par le client, la ligne 5 montre que le serveur accuse réception du segment TCP de la requête, la ligne 6 contient des message applicatives de la réponse HTTP et la ligne 7 donne les informations sur l'accusé de réception TCP et la validation de la réception de la réponse HTTP.
+> *  Les lignes 4 à 7 montrent (contenant des données applicatives) dont la ligne 4 qui correspond à la requête Get envoyée par le client, la ligne 5 montre que le serveur accuse réception du segment TCP de la requête, la ligne 6 contient des message applicatifs de la réponse HTTP et la ligne 7 donne les informations sur l'accusé de réception TCP et la validation de la réception de la réponse HTTP.
 > * Il n'y a pas de RST, montrant que la conversion n'a pas été fermé brutalement.
 
 ![image](https://github.com/user-attachments/assets/dd514b7b-ca2f-4d35-bd79-77d6acf7b777)
@@ -48,6 +49,8 @@
 * La couche de transport TCP est fiable(l'expéditeur est assurer si les messages sont bien reçus par le receveur), avec une connexion orientée(la communication des machines commencent par une demande pour vérifier si l'autre machine est disponible pour une communication) et le TCP fonctionne en mode flux de octets (les données sont envoyées une par une ou bloc par bloc sans délimitation et donc les octets peuvent être regrouper pour être envoyer ou les blocs peuvent être séparer en plusieurs parties pour être envoyer).
 * La connexion commence bien par SYN, SYN+ACK, ACK(représenter sur les trames 46, 47 et 48) pour montrer que la machine 192.168.0.10 demande une communication vers la machine 192.168.0.4. la machine receveur accepte et renvoie son ACK vers la machine expéditeur. Et l'expéditeur renvoie sa séquence et le numéro d'accusé de réception. La fermeture de la connexion (démontrer sur les trames 53, 54 et 57) est montrer par FIN, ACK FIN et ACK(théoriquement). Cette fermeture sans RST montre que la connexion est fonctionnel et donc la connexion n'a pas été fermé brutalement.
 * Sur les trames 50 et 50, les séquence et les acknowledgment ont fortement changé, ce changement correspond à l'échange entre l'émetteur et le receveur. Le receveur envoie une séquence de 1 et un acknowledgment de 616 et l'émetteur renvoie une séquence de 616 et un acknowledgment de 304.
+* Le protocole applicatif HTTP utilise le protocole TCP pour les demandes exigentes.
+   
 ![image](https://github.com/user-attachments/assets/0a73b3ce-42ac-4846-a665-372163b37f3f)
 ![image](https://github.com/user-attachments/assets/c719c6a9-cc83-4a02-91cd-b02eab40db34)
 ![image](https://github.com/user-attachments/assets/30dcdef5-20d1-4e08-87ef-349334e8cf31)
