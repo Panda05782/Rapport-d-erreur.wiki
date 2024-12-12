@@ -45,9 +45,9 @@
 
 ***
 
-## Protocole TCP
+## Protocole TCP et UDP
 * La couche de transport TCP est fiable(l'expéditeur est assurer si les messages sont bien reçus par le receveur), avec une connexion orientée(la communication des machines commencent par une demande pour vérifier si l'autre machine est disponible pour une communication) et le TCP fonctionne en mode flux de octets (les données sont envoyées une par une ou bloc par bloc sans délimitation et donc les octets peuvent être regrouper pour être envoyer ou les blocs peuvent être séparer en plusieurs parties pour être envoyer).
-* La connexion commence bien par SYN, SYN+ACK, ACK(représenter sur les trames 46, 47 et 48) pour montrer que la machine 192.168.0.10 demande une communication vers la machine 192.168.0.4. la machine receveur accepte et renvoie son ACK vers la machine expéditeur. Et l'expéditeur renvoie sa séquence et le numéro d'accusé de réception. La fermeture de la connexion (démontrer sur les trames 53, 54 et 57) est montrer par FIN, ACK FIN et ACK(théoriquement). Cette fermeture sans RST montre que la connexion est fonctionnel et donc la connexion n'a pas été fermé brutalement.
+* La connexion utilise bien le "Three-Way Handshake", elle commence bien par SYN, SYN+ACK, ACK(représenter sur les trames 46, 47 et 48) pour montrer que la machine 192.168.0.10 demande une communication vers la machine 192.168.0.4. la machine receveur accepte et renvoie son ACK vers la machine expéditeur. Et l'expéditeur renvoie sa séquence et le numéro d'accusé de réception. La fermeture de la connexion (démontrer sur les trames 53, 54 et 57) est montrer par FIN, ACK FIN et ACK(théoriquement). Cette fermeture sans RST montre que la connexion est fonctionnel et donc la connexion n'a pas été fermé brutalement.
 * Sur les trames 50 et 50, les séquence et les acknowledgment ont fortement changé, ce changement correspond à l'échange entre l'émetteur et le receveur. Le receveur envoie une séquence de 1 et un acknowledgment de 616 et l'émetteur renvoie une séquence de 616 et un acknowledgment de 304.
    
 ![image](https://github.com/user-attachments/assets/0a73b3ce-42ac-4846-a665-372163b37f3f)
@@ -62,7 +62,8 @@
 ![image](https://github.com/user-attachments/assets/d169ef4a-be3e-4f5d-9646-e64bc8f44285)
 ![image](https://github.com/user-attachments/assets/da3165ac-58e1-4459-b55f-c4d6ee8b5097)
 
-
+* La couche de transport UDP est totalement l'inverse du protocole TCP, elle est non fiable(l'expéditeur n'assure pas si les messages sont bien reçus par le receveur), qui n'a pas de connexion orientée(la communication des machines ne font pas de demande pour vérifier si l'autre machine est disponible pour une communication) et le UDP fonctionne en mode datagramme (les données sont envoyées sous forme d'un bloc bien délimité en une pièce).
+* Différent du protocole TCP, l'UDP n'a pas besoin de vérifier la connexion entre les machines et donc ne contient pas de "Three-Way Handshake". Ce type de protocole contient en en-tête un port source, un port de destination, un checksum(l'UDP contient quand même un checksum qui dit qu'il a une erreur mais ne précise pas plus), un champ length et un data octet. Inversement, le protocole TCP contient beaucoup plus dans l'en-tête dont le port source, le port de destination, le numéro de séquence, le numéro du acknowlegment, le data, le Window, les flags, un checksum, des options et un urgent pointer.
 ***
 
 ## Protocole Mail
