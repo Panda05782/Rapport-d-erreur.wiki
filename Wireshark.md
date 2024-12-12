@@ -49,11 +49,19 @@
 * La couche de transport TCP est fiable(l'expéditeur est assurer si les messages sont bien reçus par le receveur), avec une connexion orientée(la communication des machines commencent par une demande pour vérifier si l'autre machine est disponible pour une communication) et le TCP fonctionne en mode flux de octets (les données sont envoyées une par une ou bloc par bloc sans délimitation et donc les octets peuvent être regrouper pour être envoyer ou les blocs peuvent être séparer en plusieurs parties pour être envoyer).
 * La connexion commence bien par SYN, SYN+ACK, ACK(représenter sur les trames 46, 47 et 48) pour montrer que la machine 192.168.0.10 demande une communication vers la machine 192.168.0.4. la machine receveur accepte et renvoie son ACK vers la machine expéditeur. Et l'expéditeur renvoie sa séquence et le numéro d'accusé de réception. La fermeture de la connexion (démontrer sur les trames 53, 54 et 57) est montrer par FIN, ACK FIN et ACK(théoriquement). Cette fermeture sans RST montre que la connexion est fonctionnel et donc la connexion n'a pas été fermé brutalement.
 * Sur les trames 50 et 50, les séquence et les acknowledgment ont fortement changé, ce changement correspond à l'échange entre l'émetteur et le receveur. Le receveur envoie une séquence de 1 et un acknowledgment de 616 et l'émetteur renvoie une séquence de 616 et un acknowledgment de 304.
-* Le protocole applicatif HTTP utilise le protocole TCP pour les demandes exigentes.
    
 ![image](https://github.com/user-attachments/assets/0a73b3ce-42ac-4846-a665-372163b37f3f)
 ![image](https://github.com/user-attachments/assets/c719c6a9-cc83-4a02-91cd-b02eab40db34)
 ![image](https://github.com/user-attachments/assets/30dcdef5-20d1-4e08-87ef-349334e8cf31)
+
+* Le protocole applicatif HTTP utilise le protocole TCP pour les demandes exigentes.
+> * Besoin d'assurer qu'il n'y a pas de perte de données
+> * Les données ne sont pas corrompues par des erreurs lors des échanges
+> * Avoir une communication stable lors des échanges (TCP ajuste la vitesse d'envoi des données selon la capacité du réseau et du destinataire, ce qui évite les surcharges et les pertes de données)
+
+![image](https://github.com/user-attachments/assets/d169ef4a-be3e-4f5d-9646-e64bc8f44285)
+![image](https://github.com/user-attachments/assets/da3165ac-58e1-4459-b55f-c4d6ee8b5097)
+
 
 ***
 
