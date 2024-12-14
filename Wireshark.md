@@ -44,7 +44,7 @@
 ![image](https://github.com/user-attachments/assets/dd514b7b-ca2f-4d35-bd79-77d6acf7b777)
 
 ### Comparaison avec le HTTP version 2 et version 3
-> (les traces sont repris du site Wireshark https://wiki.wireshark.org/http2 et https://medium.com/@gulsahyarar/tcp-3-way-handshake-http-protocol-and-packet-capture-with-wireshark-7115ae62f7aa)
+> (les traces sont repris du site Wireshark https://wiki.wireshark.org/http2 , https://medium.com/@gulsahyarar/tcp-3-way-handshake-http-protocol-and-packet-capture-with-wireshark-7115ae62f7aa et Arens Benjamin(demandé et confirmer))
 * La différence entre HTTP1, HTTP2 et HTTP3 :
 1. La version 1 ré-utilise une même connexion TCP pour économiser le temps d'ouverture et de fermeture mais a un impact sur les requêtes car si la précédente est lente les autres seront ralentit tandis que la version 2 utilise le multiplexage des requêtes (permet d'avoir une gestion de plusieurs requêtes en parallèle sans contrainte d'ordonnancement) afin d'éviter le problème rencontrer dans la version 1 et la version 3 utilise le QUIC (utiliser par dessus du UDP, il est comme le UDP mais contient plus de fonctionnalités comme le contrôle de flux et la fiabilité) pour éviter l'établissement de connexion TCP (Three-Way Handshake) et le blocage des données.
 2. La version 1 utilise le port 80 (par défaut) mais la version 2 et 3 utilise le TLS(plus sécurisé) en conséquence ils utilisent le port 443.
@@ -52,7 +52,11 @@
 4. Pour éviter le surcharge de données, les versions 2 et 3 contiennent une compression en en-tête (HPACK pour HTTP2 et QPACK pour le HTTP3) mais la version 1 n'a pas de compression.
 
 ![image](https://github.com/user-attachments/assets/0dea29bf-2a56-4011-b1d9-58c9c2868c37)
-(photo prise sur le site Wireshark)
+![image](https://github.com/user-attachments/assets/e3a2dac9-5635-4e7f-9f20-a489f85784e5)
+![image](https://github.com/user-attachments/assets/c6a059ce-5da0-4662-9ded-59e18b0b0ee2)
+(photos prise sur le site Wireshark et demandé à Benjamin Arens)
+![image](https://github.com/user-attachments/assets/35c7d4ce-d39a-4303-bc82-b3f91291288b)
+(la photo montre bien que La version 2 de HTTP utilise le multiplexage pour traiter plusieurs requêtes sur une seule connexion TCP)
 ![image](https://github.com/user-attachments/assets/a80cb43c-a722-4794-b61b-cf30cfe4da29)
 (Je n'ai pas réussi à trouvé des captures HTTP3 complet)
 
