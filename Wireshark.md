@@ -54,13 +54,13 @@
 ![image](https://github.com/user-attachments/assets/0dea29bf-2a56-4011-b1d9-58c9c2868c37)
 ![image](https://github.com/user-attachments/assets/e3a2dac9-5635-4e7f-9f20-a489f85784e5)
 ![image](https://github.com/user-attachments/assets/c6a059ce-5da0-4662-9ded-59e18b0b0ee2)
-(les photos ci-dessus prise sur le site Wireshark et demandé à Benjamin Arens)
+(les photos ci-dessus prisent sur le site Wireshark et demandées à Benjamin Arens)
 ![image](https://github.com/user-attachments/assets/35c7d4ce-d39a-4303-bc82-b3f91291288b)
 (la photo ci-dessus montre bien que La version 2 de HTTP utilise le multiplexage pour traiter plusieurs requêtes sur une seule connexion TCP, c'est une capture de Arens Benjamin)
 
 ![image](https://github.com/user-attachments/assets/a80cb43c-a722-4794-b61b-cf30cfe4da29)
 
-(La photo ci-dessus montre une capture de http3, je n'ai pas réussi à trouvé des captures HTTP3 complet trouvé sur le site medium)
+(La photo ci-dessus montre une capture de http3 trouvée sur le site medium, je n'ai pas réussi à trouvé des captures HTTP3 complet)
 
 ***
 
