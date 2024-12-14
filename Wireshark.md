@@ -89,8 +89,14 @@
 
 * Cette capture Wireshark est une communication entre mon pc et le site Youtube en regardant une vidéo. Les échanges sont très rapides et il n'y a pas eu de vérification de connexion (comme expliquer précédemment).
 * En cherchant plus en profondeur, les caractéristiques du UDP sont bien montrer avec le port source (443), le port de destination(54434), la longueur du data(1231), le checksum et le data.
-* Cette échange avec le WEB où c'était une vidéo, l'utilisation du UDP est avantagé car cette échange à besoin d'être rapide avec un transport léger. Pour visionner la vidéo, l'échange doit être rapide et éviter des délais (éviter de s'arrêter lors d'une perte de paquets). Et donc l'utilisation est plus adapté pour apporter une expérience plus fluide, plus rapide et plus agréable.
+* Cette échange avec le WEB où c'était une vidéo, l'utilisation du UDP est avantagé car cette échange à besoin d'être rapide avec un transport léger. Pour visionner la vidéo, l'échange doit être rapide et éviter des délais (éviter de s'arrêter lors d'une perte de paquets). Et donc l'utilisation de ce protocole est plus adapté pour apporter une expérience plus fluide, plus rapide et plus agréable.
 
 ***
 
 ## Protocole Mail
+* La couche applicative MAIL utilise une protocole SMTP(pour l'envoie) et POP/IMAP(pour la récupérations de mails). Chaque fois qu'il y a le protocole SMTP, les commandes sont plus visible sur la ligne des trames (10, 18, 20, 26, 27, 29, 30, 32, 33, 34, 38, 40, 42, 44 et 45) HELO, MAIL FROM, RCPT TO, DATA et QUIT.
+* Le mail utilise une connexion TCP (et donc commence par un Three-Way Handshake où les trames 7, 8 et 9 le montrent et finis avec SYN, SYN ACK, ACK). Cette couche applicatives utilise des commandes textuelles(visible pour l'humain) et fonctionne comme le HTTP(client/serveur) qui reste à l'écoute des requêtes puis répond lorsque le client s'adresse à lui.
+* Puisque les échanges ne sont pas instantanées, le mail utilise le TCP comme couche de transport afin d'assurer la fiabilité et la connexion(actuellement les échanges de mail sont sécurisées par une encapsulation avec le couche de chiffrement TLS).
+
+
+![image](https://github.com/user-attachments/assets/56e5da9b-f586-4a0d-a505-45286c45c6b2)
