@@ -83,6 +83,14 @@
 
 * La couche de transport UDP est totalement l'inverse du protocole TCP, elle est non fiable(l'expéditeur n'assure pas si les messages sont bien reçus par le receveur), qui n'a pas de connexion orientée(la communication des machines ne font pas de demande pour vérifier si l'autre machine est disponible pour une communication) et le UDP fonctionne en mode datagramme (les données sont envoyées sous forme d'un bloc bien délimité en une pièce).
 * Différent du protocole TCP, l'UDP n'a pas besoin de vérifier la connexion entre les machines et donc ne contient pas de "Three-Way Handshake". Ce type de protocole contient en en-tête un port source, un port de destination, un checksum(l'UDP contient quand même un checksum qui dit qu'il a une erreur mais ne précise pas plus), un champ length et un data octet. Inversement, le protocole TCP contient beaucoup plus dans l'en-tête dont le port source, le port de destination, le numéro de séquence, le numéro du acknowlegment, le data, le Window, les flags, un checksum, des options et un urgent pointer.
+
+![image](https://github.com/user-attachments/assets/4ae7fdf6-4f17-4ca2-aa93-6de86b7635f7)
+![image](https://github.com/user-attachments/assets/04789318-d4fb-4d1e-8781-34f66df38b6c)
+
+* Cette capture Wireshark est une communication entre mon pc et le site Youtube en regardant une vidéo. Les échanges sont très rapides et il n'y a pas eu de vérification de connexion (comme expliquer précédemment).
+* En cherchant plus en profondeur, les caractéristiques du UDP sont bien montrer avec le port source (443), le port de destination(54434), la longueur du data(1231), le checksum et le data.
+* Cette échange avec le WEB où c'était une vidéo, l'utilisation du UDP est avantagé car cette échange à besoin d'être rapide avec un transport léger. Pour visionner la vidéo, l'échange doit être rapide et éviter des délais (éviter de s'arrêter lors d'une perte de paquets). Et donc l'utilisation est plus adapté pour apporter une expérience plus fluide, plus rapide et plus agréable.
+
 ***
 
 ## Protocole Mail
