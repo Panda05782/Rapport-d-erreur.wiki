@@ -57,6 +57,7 @@
 (photos prise sur le site Wireshark et demandé à Benjamin Arens)
 ![image](https://github.com/user-attachments/assets/35c7d4ce-d39a-4303-bc82-b3f91291288b)
 (la photo montre bien que La version 2 de HTTP utilise le multiplexage pour traiter plusieurs requêtes sur une seule connexion TCP)
+
 ![image](https://github.com/user-attachments/assets/a80cb43c-a722-4794-b61b-cf30cfe4da29)
 (Je n'ai pas réussi à trouvé des captures HTTP3 complet)
 
