@@ -94,9 +94,22 @@
 ***
 
 ## Protocole Mail
+(l'une des captures a été trouvée sur le site https://wiki.wireshark.org/SampleCaptures)
 * La couche applicative MAIL utilise une protocole SMTP(pour l'envoie) et POP/IMAP(pour la récupérations de mails). Chaque fois qu'il y a le protocole SMTP, les commandes sont plus visible sur la ligne des trames (10, 18, 20, 26, 27, 29, 30, 32, 33, 34, 38, 40, 42, 44 et 45) HELO, MAIL FROM, RCPT TO, DATA et QUIT.
 * Le mail utilise une connexion TCP (et donc commence par un Three-Way Handshake où les trames 7, 8 et 9 le montrent et finis avec SYN, SYN ACK, ACK). Cette couche applicatives utilise des commandes textuelles(visible pour l'humain) et fonctionne comme le HTTP(client/serveur) qui reste à l'écoute des requêtes puis répond lorsque le client s'adresse à lui.
 * Puisque les échanges ne sont pas instantanées, le mail utilise le TCP comme couche de transport afin d'assurer la fiabilité et la connexion(actuellement les échanges de mail sont sécurisées par une encapsulation avec le couche de chiffrement TLS).
 
-
 ![image](https://github.com/user-attachments/assets/56e5da9b-f586-4a0d-a505-45286c45c6b2)
+
+* Sur cette capture, des échanges en protocole IMAP(permet la consultation des messages tout en gardant ceux-ci sur le serveur. C'est plus pratique pour centraliser la gestion des emails sur le serveur.) sont montrés. En cherchant plus en profondeur, des informations sont plus visibles dont les commandes utilisées par IMAP comme LOGIN, SELECT, FETCH, CLOSE(normalement la fermeture de l'IMAP se fait en utilisant LOGOUT),etc.
+* Les échanges sur cette capture montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart(où les plus souvent sont des multipart/mixed qui sert à annoncer que le corps du message présente plusieurs parties) et le Message-ID sont aussi montrés
+
+![image](https://github.com/user-attachments/assets/1322e4ff-8923-4a29-a4bc-b49d93276cf6)
+![image](https://github.com/user-attachments/assets/297b24d6-47a7-49ab-b5b5-adb32877f102)
+![image](https://github.com/user-attachments/assets/6dc9c3c4-7cdf-4454-a621-896f62c1c7d4)
+
+* Les échanges sur les captures ci-dessous montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart et le Message-ID sont aussi montrés
+
+![image](https://github.com/user-attachments/assets/1cd1b500-8f5c-4295-a95b-6b3e0d30d148)
+![image](https://github.com/user-attachments/assets/9d8287eb-cd3b-4c96-991e-f28a80a8a848)
+
