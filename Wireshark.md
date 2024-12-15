@@ -101,14 +101,13 @@
 
 ![image](https://github.com/user-attachments/assets/56e5da9b-f586-4a0d-a505-45286c45c6b2)
 
-* Sur cette capture, des échanges en protocole IMAP(permet la consultation des messages tout en gardant ceux-ci sur le serveur. C'est plus pratique pour centraliser la gestion des emails sur le serveur.) sont montrés. En cherchant plus en profondeur, des informations sont plus visibles dont les commandes utilisées par IMAP comme LOGIN, SELECT, FETCH, CLOSE(normalement la fermeture de l'IMAP se fait en utilisant LOGOUT),etc.
-* Les échanges sur cette capture montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart(où les plus souvent sont des multipart/mixed qui sert à annoncer que le corps du message présente plusieurs parties) et le Message-ID sont aussi montrés
+* Sur la capture ci-dessous, des échanges en protocole IMAP(permet la consultation des messages tout en gardant ceux-ci sur le serveur. C'est plus pratique pour centraliser la gestion des emails sur le serveur.) sont montrés. En cherchant plus en profondeur, des informations sont plus visibles dont les commandes utilisées par IMAP comme LOGIN, SELECT, FETCH, CLOSE(normalement la fermeture de l'IMAP se fait en utilisant LOGOUT),etc.
 
-![image](https://github.com/user-attachments/assets/1322e4ff-8923-4a29-a4bc-b49d93276cf6)
+![image](https://github.com/user-attachments/assets/be79bbbb-53af-4358-9066-76e044da26fb)
 ![image](https://github.com/user-attachments/assets/297b24d6-47a7-49ab-b5b5-adb32877f102)
 ![image](https://github.com/user-attachments/assets/6dc9c3c4-7cdf-4454-a621-896f62c1c7d4)
 
-* Les échanges sur les captures ci-dessous montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart et le Message-ID sont aussi montrés
+* Les échanges sur les captures ci-dessous montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart(où les plus souvent sont des multipart/mixed qui sert à annoncer que le corps du message présente plusieurs parties) et le Message-ID(ce champ sert à répondre un message demandé précédemment précédent) sont aussi montrés
 
 ![image](https://github.com/user-attachments/assets/1cd1b500-8f5c-4295-a95b-6b3e0d30d148)
 ![image](https://github.com/user-attachments/assets/9d8287eb-cd3b-4c96-991e-f28a80a8a848)
