@@ -109,6 +109,7 @@
 
 * Les échanges sur les captures ci-dessous montre (comme la théorie), dans l'en-tête, que l'expéditeur et le destinataire sont bien entouré avec des <>. L'utilisation du Follow TCP stream montre plusieurs informations intéressantes comme la version du MIME (1.0), le content-type (text/plain; charset="ISO-8859-1"), les multipart(où les plus souvent sont des multipart/mixed qui sert à annoncer que le corps du message présente plusieurs parties) et le Message-ID(ce champ sert à répondre un message demandé précédemment précédent) sont aussi montrés
 
+![image](https://github.com/user-attachments/assets/53b0b3c6-7b52-4545-b23d-eb08f2308874)
 ![image](https://github.com/user-attachments/assets/1cd1b500-8f5c-4295-a95b-6b3e0d30d148)
 ![image](https://github.com/user-attachments/assets/9d8287eb-cd3b-4c96-991e-f28a80a8a848)
 
